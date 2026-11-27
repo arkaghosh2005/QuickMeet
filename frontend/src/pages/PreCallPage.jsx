@@ -330,7 +330,7 @@ const PreCallPage = () => {
 
     // Miscellaneous Items
     const handleDisplayNameChange = (event) => {
-        setDisplayName(event.target.value);
+        setDisplayName(event.target.value.replace(/[<>&"']/g, ''));
     };
 
     const getInitials = (name) => {

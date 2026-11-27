@@ -378,6 +378,7 @@ const SettingsPage = () => {
                                                     <button
                                                         type="button"
                                                         onClick={() => setShowCurrentPasswordForUpdate(!showCurrentPasswordForUpdate)}
+                                                        aria-label={showCurrentPasswordForUpdate ? "Hide password" : "Show password"}
                                                         className={`absolute right-3 top-1/2 -translate-y-1/2 p-0.5 ${isDarkMode ? "text-gray-400 hover:text-gray-200" : "text-gray-500 hover:text-gray-700"}`}
                                                     >
                                                         {showCurrentPasswordForUpdate ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -406,6 +407,7 @@ const SettingsPage = () => {
                                                     <button
                                                         type="button"
                                                         onClick={() => setShowNewPassword(!showNewPassword)}
+                                                        aria-label={showNewPassword ? "Hide password" : "Show password"}
                                                         className={`absolute right-3 top-1/2 -translate-y-1/2 p-0.5 ${isDarkMode ? "text-gray-400 hover:text-gray-200" : "text-gray-500 hover:text-gray-700"}`}
                                                     >
                                                         {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -493,6 +495,7 @@ const SettingsPage = () => {
                                                         <button
                                                             type="button"
                                                             onClick={() => setShowDeletePassword(!showDeletePassword)}
+                                                            aria-label={showDeletePassword ? "Hide password" : "Show password"}
                                                             className={`absolute right-3 top-1/2 -translate-y-1/2 p-0.5 ${isDarkMode ? "text-gray-400 hover:text-gray-200" : "text-gray-500 hover:text-gray-700"}`}
                                                         >
                                                             {showDeletePassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}

@@ -4,55 +4,28 @@ import { useTheme } from '../context/ThemeContext';
 const DarkModeToggle = () => {
     const { isDarkMode, toggleDarkMode } = useTheme();
 
-    const toggleContainerStyle = {
-        position: 'relative',
-        display: 'inline-flex',
-        alignItems: 'center',
-        width: '60px',
-        height: '30px',
-        backgroundColor: isDarkMode ? '#3B82F6' : '#D1D5DB',
-        borderRadius: '15px',
-        cursor: 'pointer',
-        transition: 'background-color 0.3s ease',
-        padding: '3px',
-    };
-
-    const toggleButtonStyle = {
-        position: 'absolute',
-        width: '24px',
-        height: '24px',
-        backgroundColor: '#FFFFFF',
-        borderRadius: '50%',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        transition: 'transform 0.3s ease',
-        transform: isDarkMode ? 'translateX(30px)' : 'translateX(0px)',
-        boxShadow: '0 2px 4px rgba(0, 0, 0, 0.2)',
-    };
-
     return (
-        <div
+        <button
             onClick={toggleDarkMode}
-            style={toggleContainerStyle}
-            role="button"
+            className={`relative inline-flex items-center w-[60px] h-[30px] rounded-full cursor-pointer transition-colors duration-300 p-[3px] ${
+                isDarkMode ? 'bg-blue-500' : 'bg-gray-300'
+            }`}
+            role="switch"
+            aria-checked={isDarkMode}
             aria-label="Toggle dark mode"
-            tabIndex={0}
-            onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    toggleDarkMode();
-                }
-            }}
         >
-            <div style={toggleButtonStyle}>
+            <span
+                className={`absolute w-6 h-6 bg-white rounded-full flex items-center justify-center transition-transform duration-300 shadow-md ${
+                    isDarkMode ? 'translate-x-[30px]' : 'translate-x-0'
+                }`}
+            >
                 {isDarkMode ? (
-                    <Moon style={{ width: '14px', height: '14px', color: '#3B82F6' }} />
+                    <Moon className="w-3.5 h-3.5 text-blue-500" />
                 ) : (
-                    <Sun style={{ width: '14px', height: '14px', color: '#F59E0B' }} />
+                    <Sun className="w-3.5 h-3.5 text-amber-500" />
                 )}
-            </div>
-        </div>
+            </span>
+        </button>
     );
 };
 

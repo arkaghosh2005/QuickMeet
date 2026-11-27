@@ -84,13 +84,10 @@ const LoginPage = () => {
                 path="/login"
             />
             <div
-                className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50 flex items-center justify-center p-4 animate-fadeInUp"
-                style={{
-                    backgroundColor: isDarkMode ? '#111827' : undefined,
-                    backgroundImage: isDarkMode
-                        ? 'linear-gradient(to bottom right, #1F2937, #111827)'
-                        : undefined,
-                }}
+                className={`min-h-screen flex items-center justify-center p-4 animate-fadeInUp ${isDarkMode
+                    ? "bg-gradient-to-br from-gray-800 to-gray-900"
+                    : "bg-gradient-to-br from-blue-50 via-white to-green-50"
+                }`}
             >
                 <div className="w-full max-w-md">
                     {/* Back Button */}
@@ -105,29 +102,25 @@ const LoginPage = () => {
 
                     {/* Login Card */}
                     <div
-                        className="bg-white rounded-2xl shadow-xl p-5 sm:p-8 animate-scaleIn"
-                        style={{ backgroundColor: isDarkMode ? '#1F2937' : '#FFFFFF' }}
+                        className={`rounded-2xl shadow-xl p-5 sm:p-8 animate-scaleIn ${isDarkMode ? "bg-gray-800" : "bg-white"}`}
                     >
                         {/* Header */}
                         <div className="text-center mb-8">
                             <div className="flex items-center justify-center space-x-2 mb-4">
                                 <Video className="w-8 h-8 text-blue-600" />
                                 <span
-                                    className="text-2xl font-bold text-gray-900"
-                                    style={{ color: isDarkMode ? '#FFFFFF' : undefined }}
+                                    className={`text-2xl font-bold ${isDarkMode ? "text-white" : "text-gray-900"}`}
                                 >
                                     QuickMeet
                                 </span>
                             </div>
                             <h1
-                                className="text-2xl font-bold text-gray-900 mb-2"
-                                style={{ color: isDarkMode ? '#FFFFFF' : undefined }}
+                                className={`text-2xl font-bold mb-2 ${isDarkMode ? "text-white" : "text-gray-900"}`}
                             >
                                 Welcome back
                             </h1>
                             <p
-                                className="text-gray-600"
-                                style={{ color: isDarkMode ? '#D1D5DB' : undefined }}
+                                className={isDarkMode ? "text-gray-300" : "text-gray-600"}
                             >
                                 Sign in to your account to continue
                             </p>
@@ -164,6 +157,7 @@ const LoginPage = () => {
                                     <button
                                         type="button"
                                         onClick={() => setShowPassword(!showPassword)}
+                                        aria-label={showPassword ? "Hide password" : "Show password"}
                                         className={`p-0.5 ${isDarkMode ? "text-gray-400 hover:text-gray-200" : "text-gray-500 hover:text-gray-700"}`}
                                     >
                                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
