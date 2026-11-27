@@ -57,7 +57,7 @@ const ParticipantTile = React.memo(({
                 </div>
             )}
 
-            <div className="absolute bottom-1 left-1 sm:bottom-2 sm:left-2 bg-black bg-opacity-50 text-white px-1.5 py-0.5 sm:px-2 sm:py-1 rounded text-xs sm:text-sm max-w-[calc(100%-0.5rem)] truncate">
+            <div className="absolute bottom-1 left-1 sm:bottom-2 sm:left-2 bg-black/50 text-white px-1.5 py-0.5 sm:px-2 sm:py-1 rounded text-xs sm:text-sm max-w-[calc(100%-0.5rem)] truncate">
                 {participant.name}
                 {participant.isMe && " (You)"}
                 {participant.isHost && (

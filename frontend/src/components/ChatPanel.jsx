@@ -150,7 +150,7 @@ const ChatPanel = ({
                         value={newMessage}
                         onChange={handleMessageChange}
                         placeholder="Type a message..."
-                        className="flex-1 px-3 py-2 bg-gray-700 border border-gray-600 text-white placeholder-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        className="flex-1 px-3 py-2 bg-gray-700 border border-gray-600 text-white placeholder-gray-400 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     />
                     <Button type="submit" disabled={isMessageEmpty} className="px-3 py-2">
                         <Send className="w-4 h-4" />

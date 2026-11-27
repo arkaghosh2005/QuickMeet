@@ -22,7 +22,7 @@ const Button = forwardRef(({
         'rounded-lg',
         'transition-all',
         'duration-200',
-        'focus:outline-none',
+        'focus:outline-hidden',
         'focus:ring-2',
         'focus:ring-offset-2',
         'disabled:opacity-50',

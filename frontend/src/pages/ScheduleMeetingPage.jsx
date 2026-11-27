@@ -52,7 +52,7 @@ const ScheduleMeetingPage = () => {
             : "bg-gradient-to-br from-blue-50 via-white to-green-50"
             }`}>
             {/* Header */}
-            <header className={`${isDarkMode ? "bg-gray-800 border-gray-700" : "bg-white"} shadow-sm border-b`}>
+            <header className={`${isDarkMode ? "bg-gray-800 border-gray-700" : "bg-white"} shadow-xs border-b`}>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex justify-between items-center h-16">
                         <div className="flex items-center space-x-4">

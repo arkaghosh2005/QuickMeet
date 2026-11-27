@@ -194,7 +194,7 @@ const SettingsPage = () => {
     };
 
     // Shared input classes
-    const inputClasses = `w-full px-3.5 py-2.5 border rounded-xl text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent ${isDarkMode
+    const inputClasses = `w-full px-3.5 py-2.5 border rounded-xl text-sm transition-colors focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent ${isDarkMode
         ? "bg-gray-700/80 border-gray-600 text-white placeholder-gray-400"
         : "bg-white border-gray-300 text-gray-900 placeholder-gray-400"
         }`;
@@ -212,7 +212,7 @@ const SettingsPage = () => {
                 : "bg-gradient-to-br from-blue-50 via-white to-green-50"
                 }`}>
                 {/* Header */}
-                <header className={`${isDarkMode ? "bg-gray-800 border-gray-700" : "bg-white"} shadow-sm border-b`}>
+                <header className={`${isDarkMode ? "bg-gray-800 border-gray-700" : "bg-white"} shadow-xs border-b`}>
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="flex justify-between items-center h-16">
                             <div className="flex items-center space-x-2">
@@ -421,13 +421,13 @@ const SettingsPage = () => {
 
                                             {updateError && (
                                                 <div className={`flex items-start gap-2 text-sm p-3 rounded-xl ${isDarkMode ? "bg-red-900/20 text-red-400" : "bg-red-50 text-red-600"}`}>
-                                                    <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                                                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                                                     {updateError}
                                                 </div>
                                             )}
                                             {updateSuccess && (
                                                 <div className={`flex items-start gap-2 text-sm p-3 rounded-xl ${isDarkMode ? "bg-green-900/20 text-green-400" : "bg-green-50 text-green-600"}`}>
-                                                    <Check className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                                                    <Check className="w-4 h-4 shrink-0 mt-0.5" />
                                                     {updateSuccess}
                                                 </div>
                                             )}
@@ -486,7 +486,7 @@ const SettingsPage = () => {
                                                             type={showDeletePassword ? "text" : "password"}
                                                             value={deletePassword}
                                                             onChange={(e) => { setDeletePassword(e.target.value); setDeleteError(''); }}
-                                                            className={`w-full px-3.5 py-2.5 pr-10 border rounded-xl text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent ${isDarkMode
+                                                            className={`w-full px-3.5 py-2.5 pr-10 border rounded-xl text-sm transition-colors focus:outline-hidden focus:ring-2 focus:ring-red-500 focus:border-transparent ${isDarkMode
                                                                 ? "bg-gray-700/80 border-gray-600 text-white placeholder-gray-400"
                                                                 : "bg-white border-gray-300 text-gray-900 placeholder-gray-400"
                                                                 }`}
@@ -505,7 +505,7 @@ const SettingsPage = () => {
 
                                                 {deleteError && (
                                                     <div className={`flex items-start gap-2 text-sm p-3 rounded-xl ${isDarkMode ? "bg-red-900/20 text-red-400" : "bg-red-50 text-red-600"}`}>
-                                                        <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                                                        <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                                                         {deleteError}
                                                     </div>
                                                 )}
@@ -534,7 +534,7 @@ const SettingsPage = () => {
 
                                                 {deleteError && (
                                                     <div className={`flex items-start gap-2 text-sm p-3 rounded-xl ${isDarkMode ? "bg-red-900/20 text-red-400" : "bg-red-50 text-red-600"}`}>
-                                                        <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                                                        <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                                                         {deleteError}
                                                     </div>
                                                 )}

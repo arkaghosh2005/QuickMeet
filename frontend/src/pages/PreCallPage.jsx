@@ -405,7 +405,7 @@ const PreCallPage = () => {
                                         onChange={(e) => { setPasswordValue(e.target.value); setPasswordError(''); }}
                                         onKeyDown={(e) => e.key === 'Enter' && handleVerifyPassword()}
                                         placeholder="Enter meeting password"
-                                        className="flex-1 px-3 py-2 rounded-lg bg-gray-800 text-white border border-gray-600 text-sm focus:outline-none focus:border-blue-500"
+                                        className="flex-1 px-3 py-2 rounded-lg bg-gray-800 text-white border border-gray-600 text-sm focus:outline-hidden focus:border-blue-500"
                                     />
                                     <button
                                         onClick={handleVerifyPassword}

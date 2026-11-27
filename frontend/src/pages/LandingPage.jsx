@@ -91,7 +91,7 @@ const LandingPage = () => {
             {/* Header */}
             <header
                 className={`${isDarkMode ? "bg-gray-800 border-gray-700" : "bg-white"
-                    } shadow-sm border-b`}
+                    } shadow-xs border-b`}
             >
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex justify-between items-center h-16">
@@ -165,7 +165,7 @@ const LandingPage = () => {
                                     placeholder="Enter your name"
                                     value={guestName}
                                     onChange={handleGuestNameChange}
-                                    className={`w-full px-4 py-2 border rounded-lg text-center focus:outline-none focus:ring-2 focus:ring-blue-500 ${isDarkMode
+                                    className={`w-full px-4 py-2 border rounded-lg text-center focus:outline-hidden focus:ring-2 focus:ring-blue-500 ${isDarkMode
                                             ? "bg-gray-700 border-gray-600 text-white placeholder-gray-400"
                                             : "bg-white border-gray-300 text-gray-900"
                                         }`}

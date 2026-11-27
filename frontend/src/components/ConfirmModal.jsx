@@ -50,7 +50,7 @@ const ConfirmModal = ({ isOpen, title, message, confirmText, cancelText, onConfi
 
     return (
         <div
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black bg-opacity-60"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60"
             onClick={onCancel}
             role="dialog"
             aria-modal="true"

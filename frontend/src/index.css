@@ -1,19 +1,31 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* Dark mode via class (replaces darkMode: 'class' from tailwind.config.js) */
+@variant dark (&:where(.dark, .dark *));
+
+/* Custom breakpoint (replaces theme.extend.screens.xs from tailwind.config.js) */
+@theme {
+  --breakpoint-xs: 375px;
 }
 
-body {
+/*
+ * Base layer: These rules sit BELOW Tailwind utilities in the cascade,
+ * so utility classes (p-5, mb-8, mx-auto, etc.) can override them.
+ * In v3 these were un-layered and utilities were also un-layered (specificity won).
+ * In v4 utilities are in @layer utilities, so un-layered CSS would override them.
+ */
+@layer base {
+  *, ::after, ::before, ::backdrop {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
         'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
         sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
 }
 
 @keyframes fadeInUp {

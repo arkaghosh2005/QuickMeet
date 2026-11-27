@@ -120,7 +120,7 @@ const MeetingHistoryPage = () => {
             : "bg-gradient-to-br from-blue-50 via-white to-green-50"
             }`}>
             {/* Header */}
-            <header className={`${isDarkMode ? "bg-gray-800 border-gray-700" : "bg-white"} shadow-sm border-b`}>
+            <header className={`${isDarkMode ? "bg-gray-800 border-gray-700" : "bg-white"} shadow-xs border-b`}>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex justify-between items-center h-16">
                         <div className="flex items-center space-x-4">
@@ -180,7 +180,7 @@ const MeetingHistoryPage = () => {
                                 <div key={i} className={`${isDarkMode ? "bg-gray-700/50" : "bg-gray-50"} rounded-xl p-5`}>
                                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                                         <div className="flex items-start space-x-4">
-                                            <Skeleton className="w-12 h-12 rounded-full flex-shrink-0" />
+                                            <Skeleton className="w-12 h-12 rounded-full shrink-0" />
                                             <div className="space-y-2 flex-1">
                                                 <Skeleton className="h-5 w-36" />
                                                 <div className="flex gap-3">
@@ -233,7 +233,7 @@ const MeetingHistoryPage = () => {
                                     >
                                         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                                             <div className="flex items-start space-x-4">
-                                                <div className={`w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 ${isDarkMode ? "bg-gray-600" : "bg-blue-100"
+                                                <div className={`w-12 h-12 rounded-full flex items-center justify-center shrink-0 ${isDarkMode ? "bg-gray-600" : "bg-blue-100"
                                                     }`}>
                                                     <Video className="w-6 h-6 text-blue-600" />
                                                 </div>

@@ -1,4 +1,4 @@
-﻿import { Video, VideoOff, Mic, Mic2, MicOff, Camera, PhoneOff, MessageSquare, Users, Monitor, MonitorOff, Copy, Volume2, VolumeX, UserPlus, Settings, Link2, WifiOff, Loader2, Shield, Lock, Unlock, UserX, Wifi, Hand, SmilePlus } from "lucide-react";
+import { Video, VideoOff, Mic, Mic2, MicOff, Camera, PhoneOff, MessageSquare, Users, Monitor, MonitorOff, Copy, Volume2, VolumeX, UserPlus, Settings, Link2, WifiOff, Loader2, Shield, Lock, Unlock, UserX, Wifi, Hand, SmilePlus } from "lucide-react";
 import Button from "../components/Button";
 import { useState, useEffect, useRef, useMemo } from "react";
 import { useParams, useLocation, useNavigate } from "react-router-dom";
@@ -1326,7 +1326,7 @@ const VideoCallPage = () => {
                                 variant="primary"
                                 size="sm"
                                 aria-label="Copy meeting code"
-                                className="!text-gray-300 !text-white !hover:!bg-blue-600 p-1 transition-all duration-200 hover:scale-110 active:scale-95 focus-visible:outline-none !outline-none !ring-0 !ring-offset-0 shrink-0"
+                                className="!text-gray-300 !text-white !hover:!bg-blue-600 p-1 transition-all duration-200 hover:scale-110 active:scale-95 focus-visible:outline-hidden !outline-hidden !ring-0 !ring-offset-0 shrink-0"
                             >
                                 <Copy className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                             </Button>
@@ -1335,7 +1335,7 @@ const VideoCallPage = () => {
                                 variant="primary"
                                 size="sm"
                                 aria-label="Copy meeting invite link"
-                                className="!text-gray-300 !text-white !hover:!bg-blue-600 p-1 transition-all duration-200 hover:scale-110 active:scale-95 focus-visible:outline-none !outline-none !ring-0 !ring-offset-0 hidden sm:flex shrink-0"
+                                className="!text-gray-300 !text-white !hover:!bg-blue-600 p-1 transition-all duration-200 hover:scale-110 active:scale-95 focus-visible:outline-hidden !outline-hidden !ring-0 !ring-offset-0 hidden sm:flex shrink-0"
                                 title="Copy meeting invite link"
                             >
                                 <Link2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -1366,7 +1366,7 @@ const VideoCallPage = () => {
                             variant="primary"
                             size="sm"
                             aria-label="Toggle participants panel"
-                            className="!text-gray-300 !text-white !hover:!bg-blue-600 p-1 transition-all duration-200 hover:scale-110 active:scale-95 focus-visible:outline-none !outline-none !ring-0 !ring-offset-0"
+                            className="!text-gray-300 !text-white !hover:!bg-blue-600 p-1 transition-all duration-200 hover:scale-110 active:scale-95 focus-visible:outline-hidden !outline-hidden !ring-0 !ring-offset-0"
                         >
                             <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                         </Button>
@@ -1449,7 +1449,7 @@ const VideoCallPage = () => {
                                                 />
                                             )}
 
-                                            <div className="absolute bottom-1 left-1 sm:bottom-2 sm:left-2 bg-black bg-opacity-70 text-white px-2 py-0.5 sm:px-3 sm:py-1 rounded text-xs sm:text-sm flex items-center gap-1 sm:gap-2">
+                                            <div className="absolute bottom-1 left-1 sm:bottom-2 sm:left-2 bg-black/70 text-white px-2 py-0.5 sm:px-3 sm:py-1 rounded text-xs sm:text-sm flex items-center gap-1 sm:gap-2">
                                                 <Monitor className="w-3 h-3 sm:w-4 sm:h-4" />
                                                 <span className="truncate max-w-[100px] sm:max-w-none">{share.name}'s Screen</span>
                                             </div>
@@ -1803,13 +1803,13 @@ const VideoCallPage = () => {
                                 {/* Camera Selection */}
                                 <div className="space-y-1 sm:space-y-1.5">
                                     <label className="text-xs sm:text-sm font-medium text-white flex items-center gap-2">
-                                        <Camera className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-green-400 flex-shrink-0" />
+                                        <Camera className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-green-400 shrink-0" />
                                         <span className="truncate">Camera</span>
                                     </label>
                                     <select
                                         value={selectedVideoDevice}
                                         onChange={(e) => handleVideoDeviceChange(e.target.value)}
-                                        className="w-full bg-gray-700 text-white text-xs sm:text-sm rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg%20xmlns%3d%22http%3a%2f%2fwww.w3.org%2f2000%2fsvg%22%20viewBox%3d%220%200%2024%2024%22%20fill%3d%22none%22%20stroke%3d%22white%22%20stroke-width%3d%222%22%20stroke-linecap%3d%22round%22%20stroke-linejoin%3d%22round%22%3e%3cpolyline%20points%3d%226%209%2012%2015%2018%209%22%3e%3c%2fpolyline%3e%3c%2fsvg%3e')] bg-[length:1rem] bg-[right_0.5rem_center] bg-no-repeat pr-8"
+                                        className="w-full bg-gray-700 text-white text-xs sm:text-sm rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 border border-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg%20xmlns%3d%22http%3a%2f%2fwww.w3.org%2f2000%2fsvg%22%20viewBox%3d%220%200%2024%2024%22%20fill%3d%22none%22%20stroke%3d%22white%22%20stroke-width%3d%222%22%20stroke-linecap%3d%22round%22%20stroke-linejoin%3d%22round%22%3e%3cpolyline%20points%3d%226%209%2012%2015%2018%209%22%3e%3c%2fpolyline%3e%3c%2fsvg%3e')] bg-[length:1rem] bg-[right_0.5rem_center] bg-no-repeat pr-8"
                                         title={videoDevices.find(d => d.deviceId === selectedVideoDevice)?.label || 'Select camera'}
                                     >
                                         {videoDevices.length === 0 ? (
@@ -1832,13 +1832,13 @@ const VideoCallPage = () => {
                                 {/* Microphone Selection */}
                                 <div className="space-y-1 sm:space-y-1.5">
                                     <label className="text-xs sm:text-sm font-medium text-white flex items-center gap-2">
-                                        <Mic2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-400 flex-shrink-0" />
+                                        <Mic2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-400 shrink-0" />
                                         <span className="truncate">Microphone</span>
                                     </label>
                                     <select
                                         value={selectedAudioDevice}
                                         onChange={(e) => handleAudioDeviceChange(e.target.value)}
-                                        className="w-full bg-gray-700 text-white text-xs sm:text-sm rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg%20xmlns%3d%22http%3a%2f%2fwww.w3.org%2f2000%2fsvg%22%20viewBox%3d%220%200%2024%2024%22%20fill%3d%22none%22%20stroke%3d%22white%22%20stroke-width%3d%222%22%20stroke-linecap%3d%22round%22%20stroke-linejoin%3d%22round%22%3e%3cpolyline%20points%3d%226%209%2012%2015%2018%209%22%3e%3c%2fpolyline%3e%3c%2fsvg%3e')] bg-[length:1rem] bg-[right_0.5rem_center] bg-no-repeat pr-8"
+                                        className="w-full bg-gray-700 text-white text-xs sm:text-sm rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 border border-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg%20xmlns%3d%22http%3a%2f%2fwww.w3.org%2f2000%2fsvg%22%20viewBox%3d%220%200%2024%2024%22%20fill%3d%22none%22%20stroke%3d%22white%22%20stroke-width%3d%222%22%20stroke-linecap%3d%22round%22%20stroke-linejoin%3d%22round%22%3e%3cpolyline%20points%3d%226%209%2012%2015%2018%209%22%3e%3c%2fpolyline%3e%3c%2fsvg%3e')] bg-[length:1rem] bg-[right_0.5rem_center] bg-no-repeat pr-8"
                                         title={audioDevices.find(d => d.deviceId === selectedAudioDevice)?.label || 'Select microphone'}
                                     >
                                         {audioDevices.length === 0 ? (
@@ -1877,7 +1877,7 @@ const VideoCallPage = () => {
                                         role="switch"
                                         aria-checked={echoCancellation}
                                         aria-label="Echo Cancellation"
-                                        className={`relative w-10 sm:w-11 h-5 sm:h-6 rounded-full transition-colors flex-shrink-0 ${echoCancellation ? 'bg-blue-600' : 'bg-gray-600'
+                                        className={`relative w-10 sm:w-11 h-5 sm:h-6 rounded-full transition-colors shrink-0 ${echoCancellation ? 'bg-blue-600' : 'bg-gray-600'
                                             }`}
                                     >
                                         <span
@@ -1898,7 +1898,7 @@ const VideoCallPage = () => {
                                         role="switch"
                                         aria-checked={autoGainControl}
                                         aria-label="Auto Gain Control"
-                                        className={`relative w-10 sm:w-11 h-5 sm:h-6 rounded-full transition-colors flex-shrink-0 ${autoGainControl ? 'bg-blue-600' : 'bg-gray-600'
+                                        className={`relative w-10 sm:w-11 h-5 sm:h-6 rounded-full transition-colors shrink-0 ${autoGainControl ? 'bg-blue-600' : 'bg-gray-600'
                                             }`}
                                     >
                                         <span
@@ -1919,7 +1919,7 @@ const VideoCallPage = () => {
                                         role="switch"
                                         aria-checked={noiseSuppression}
                                         aria-label="Noise Suppression"
-                                        className={`relative w-10 sm:w-11 h-5 sm:h-6 rounded-full transition-colors flex-shrink-0 ${noiseSuppression ? 'bg-blue-600' : 'bg-gray-600'
+                                        className={`relative w-10 sm:w-11 h-5 sm:h-6 rounded-full transition-colors shrink-0 ${noiseSuppression ? 'bg-blue-600' : 'bg-gray-600'
                                             }`}
                                     >
                                         <span
@@ -1950,7 +1950,7 @@ const VideoCallPage = () => {
                                                 role="switch"
                                                 aria-checked={roomSettings.isLocked}
                                                 aria-label="Lock Meeting"
-                                                className={`relative w-10 sm:w-11 h-5 sm:h-6 rounded-full transition-colors flex-shrink-0 ${roomSettings.isLocked ? 'bg-red-600' : 'bg-gray-600'
+                                                className={`relative w-10 sm:w-11 h-5 sm:h-6 rounded-full transition-colors shrink-0 ${roomSettings.isLocked ? 'bg-red-600' : 'bg-gray-600'
                                                     }`}
                                             >
                                                 <span
@@ -1973,7 +1973,7 @@ const VideoCallPage = () => {
                                                         value={passwordInput}
                                                         onChange={(e) => setPasswordInput(e.target.value)}
                                                         placeholder="Enter password"
-                                                        className="flex-1 bg-gray-700 text-white text-xs rounded px-2 py-1.5 border border-gray-600 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                                                        className="flex-1 bg-gray-700 text-white text-xs rounded px-2 py-1.5 border border-gray-600 focus:outline-hidden focus:ring-1 focus:ring-blue-500"
                                                     />
                                                     <button onClick={handleSetPassword} className="px-2 py-1 text-xs bg-blue-600 text-white rounded hover:bg-blue-700">Set</button>
                                                     <button onClick={() => { setShowPasswordDialog(false); setPasswordInput(''); }} className="px-2 py-1 text-xs bg-gray-600 text-white rounded hover:bg-gray-500">Cancel</button>
