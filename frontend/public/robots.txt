@@ -4,5 +4,8 @@ Allow: /
 Disallow: /pre-call/
 Disallow: /meeting-entry
 Disallow: /meeting-history
+Disallow: /schedule-meeting
+Disallow: /settings
+Disallow: /auth/callback
 
 Sitemap: https://quickmeet-ag.vercel.app/sitemap.xml

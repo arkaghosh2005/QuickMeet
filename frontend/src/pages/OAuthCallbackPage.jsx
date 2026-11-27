@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { Video, Loader2, AlertCircle } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
+import SEO from "../components/SEO";
 
 const OAuthCallbackPage = () => {
     const [searchParams] = useSearchParams();
@@ -40,6 +41,13 @@ const OAuthCallbackPage = () => {
     }, [searchParams, navigate, setUserData]);
 
     return (
+        <>
+        <SEO
+            title="Signing in..."
+            description="Processing OAuth authentication callback."
+            path="/auth/callback"
+            noIndex={true}
+        />
         <div
             className="min-h-screen flex items-center justify-center p-4"
             style={{
@@ -89,6 +97,7 @@ const OAuthCallbackPage = () => {
                 )}
             </div>
         </div>
+        </>
     );
 };
 
