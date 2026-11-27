@@ -7,14 +7,15 @@ import DarkModeToggle from '../../components/DarkModeToggle';
 const renderWithTheme = (ui) => render(<ThemeProvider>{ui}</ThemeProvider>);
 
 describe('DarkModeToggle', () => {
-    it('renders toggle button', () => {
+    it('renders toggle with switch role', () => {
         renderWithTheme(<DarkModeToggle />);
-        expect(screen.getByRole('button', { name: /toggle dark mode/i })).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: /toggle dark mode/i })).toBeInTheDocument();
     });
 
-    it('is keyboard accessible (has tabIndex)', () => {
+    it('is keyboard accessible (native button is focusable)', () => {
         renderWithTheme(<DarkModeToggle />);
-        const toggle = screen.getByRole('button', { name: /toggle dark mode/i });
-        expect(toggle).toHaveAttribute('tabindex', '0');
+        const toggle = screen.getByRole('switch', { name: /toggle dark mode/i });
+        // Native <button> elements are inherently focusable — no tabIndex needed
+        expect(toggle.tagName).toBe('BUTTON');
     });
 });
