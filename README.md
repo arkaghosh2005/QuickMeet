@@ -8,7 +8,7 @@
 ![Node.js](https://img.shields.io/badge/Node.js-24.x-339933?style=for-the-badge&logo=node.js&logoColor=white)
 ![WebRTC](https://img.shields.io/badge/WebRTC-STUN%20%2B%20TURN-FF6B6B?style=for-the-badge&logo=webrtc&logoColor=white)
 ![Socket.io](https://img.shields.io/badge/Socket.io-4.8.2-010101?style=for-the-badge&logo=socket.io&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.3.6-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.x-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-9.x-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-5.2.1-000000?style=for-the-badge&logo=express&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-7.3.5-646CFF?style=for-the-badge&logo=vite&logoColor=white)
@@ -87,6 +87,8 @@
 | **Adaptive Grid Layout** | Dynamic responsive grid accommodating 1 to 8+ participants with vertical stacking on mobile |
 | **Screen Share Priority** | Screen shares automatically claim primary layout focus |
 | **Participant Overflow** | Displays `+N more` indicator when attendees exceed grid slots |
+| **Reactions** | Send emoji reactions (👍 👏 😂 ❤️ 🎉 🤔 😢 🔥) that float over participant tiles for 2 seconds |
+| **Hand Raise** | Toggle hand raise with animated indicator visible on tiles and in the participant panel |
 
 ### 📅 Schedule Meeting
 | Feature | Description |
@@ -116,7 +118,8 @@
 | **Security Headers** | Helmet middleware configured for CSP, HSTS, and X-Frame-Options |
 | **Accidental Leave Prevention** | Browser back navigation trap, beforeunload tab-close warning, and confirmation dialog |
 | **Graceful Shutdown** | Handles `SIGTERM`/`SIGINT` to cleanly close HTTP, WebSockets, and MongoDB connections |
-| **Automated Tests** | 70 unit & component tests across 13 test files powered by Vitest and React Testing Library |
+| **Room Password Hashing** | Meeting room passwords are hashed with bcrypt before storage — never compared in plaintext |
+| **Automated Tests** | 120+ unit, component & API tests across 24 test files powered by Vitest and React Testing Library |
 | **Linting & Formatting** | ESLint 9 flat configuration and Prettier formatting |
 
 ### 🔍 SEO & Web Optimization
@@ -140,7 +143,7 @@
 | React | 19.2.3 | Declarative UI framework with Hooks |
 | React Router DOM | 7.17.0 | Client-side routing and navigation |
 | Vite | 7.3.5 | Modern ESM build tool and development server |
-| Tailwind CSS | 3.3.6 | Utility-first responsive styling with dark mode |
+| Tailwind CSS | 4.x | Utility-first CSS-first config with dark mode via `@variant` |
 | Lucide React | 0.562.0 | SVG icon library |
 | Socket.io Client | 4.8.1 | Real-time WebSocket signaling |
 | Axios | 1.17.0 | HTTP client with authentication interceptors |
@@ -346,12 +349,19 @@ quickmeet/
 │   │   │   │   ├── ErrorBoundary.test.jsx   # Error fallback UI
 │   │   │   │   ├── Input.test.jsx           # Input with icon, suffix & errors
 │   │   │   │   ├── ParticipantTile.test.jsx # Tile, video always in DOM
-│   │   │   │   └── Skeleton.test.jsx        # Skeleton loading component
+│   │   │   │   ├── Skeleton.test.jsx        # Skeleton loading component
+│   │   │   │   ├── SEO.test.jsx             # SEO component meta tag tests
+│   │   │   │   └── LoadingSpinner.test.jsx  # Spinner size variants
 │   │   │   ├── context/
 │   │   │   │   └── ThemeContext.test.jsx    # Dark mode toggle + localStorage
 │   │   │   ├── pages/
 │   │   │   │   ├── MeetingCode.test.js      # Code generation & formatting
-│   │   │   │   └── MeetingEntryPage.test.js # formatMeetingCode utility
+│   │   │   │   ├── MeetingEntryPage.test.js # formatMeetingCode utility
+│   │   │   │   ├── LandingPage.test.jsx     # Landing page rendering
+│   │   │   │   ├── LoginPage.test.jsx       # Login form & eye toggle
+│   │   │   │   ├── SignupPage.test.jsx      # Signup validation & eye toggle
+│   │   │   │   ├── NotFoundPage.test.jsx    # 404 page rendering
+│   │   │   │   └── ScheduleMeetingPage.test.jsx # Schedule page guest/auth views
 │   │   │   ├── utils/
 │   │   │   │   └── mediaHelpers.test.js     # silence() and black() helpers
 │   │   │   ├── all.test.js                  # Test suite documentation
@@ -361,14 +371,14 @@ quickmeet/
 │   │   │   └── mediaHelpers.js              # Dummy audio/video track generators
 │   │   ├── App.jsx                          # Root routing & route guards
 │   │   ├── main.jsx                         # Entry point (HelmetProvider)
-│   │   ├── index.css                        # Tailwind styles & reduced motion
+│   │   ├── index.css                        # Tailwind CSS-first config, styles & reduced motion
 │   │   └── opengraph-image.jsx              # OG image SVG generator component
 │   │
 │   ├── .env                                 # Frontend environment variables
 │   ├── index.html                           # HTML document template with SEO
 │   ├── package.json                         # Dependencies & test scripts
-│   ├── tailwind.config.js                   # Tailwind CSS configuration
-│   ├── vite.config.js                       # Vite build configuration
+│   ├── vite.config.js                       # Vite build config (incl. @tailwindcss/vite plugin)
+│   ├── eslint.config.js                     # ESLint 9 Flat Config (React)
 │   ├── vitest.config.js                     # Vitest testing configuration
 │   └── vercel.json                          # Vercel deployment rewrites
 │
@@ -386,14 +396,23 @@ quickmeet/
 │   │   │   └── users.routes.js              # Express routes & express-validator
 │   │   ├── middleware/
 │   │   │   └── auth.js                      # JWT authentication middleware
+│   │   ├── __tests__/                       # Backend test suite
+│   │   │   ├── setup.js                     # Test setup (mongodb-memory-server)
+│   │   │   ├── userController.test.js       # Auth & profile handler tests
+│   │   │   ├── authController.test.js       # OAuth handler tests
+│   │   │   └── middleware/
+│   │   │       └── auth.test.js             # JWT middleware tests
 │   │   └── app.js                           # Express app & DNS fallback setup
 │   │
 │   ├── .env                                 # Backend environment variables
 │   └── package.json                         # Backend dependencies & engines
 │
-├── eslint.config.js                         # ESLint 9 Flat Config (React + Node)
 ├── .prettierrc                              # Prettier code formatting rules
 ├── .prettierignore                          # Prettier ignore paths
+├── .github/
+│   ├── workflows/
+│   │   └── ci.yml                           # GitHub Actions CI pipeline
+│   └── FUNDING.yml                          # GitHub Sponsors configuration
 ├── .gitignore                               # Git ignore definitions
 ├── LICENSE                                  # MIT License
 └── README.md                                # Project documentation
@@ -486,17 +505,26 @@ Open your browser at `http://localhost:5173`.
 
 ## 🧪 Running Tests
 
-QuickMeet includes **70 automated tests** across 13 test files using **Vitest** and **React Testing Library** — covering components, context providers, page utilities, and media helpers.
+QuickMeet includes **120+ automated tests** across 24 test files using **Vitest** and **React Testing Library** — covering components, context providers, pages, media helpers, and backend API endpoints.
 
-To run the test suite:
-
+### Frontend Tests
 ```bash
-# Run tests once in terminal
 cd frontend
-npm run test:run
+npm run test:run       # Run once
+npm test               # Watch mode
+```
 
-# Run tests in interactive watch mode
-npm test
+### Backend Tests
+```bash
+cd backend
+npm run test:run       # Run once
+npm test               # Watch mode
+```
+
+### Linting
+```bash
+cd frontend
+npm run lint           # ESLint 9 flat config
 ```
 
 ---
