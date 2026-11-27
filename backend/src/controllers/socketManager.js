@@ -395,6 +395,41 @@ export const connectToSocket = (server) => {
             const match = await bcrypt.compare(password, roomPasswords[roomUrl]);
             io.to(socket.id).emit("password-result", { success: match });
         });
+        // --- REACTIONS & HAND RAISE ---
+        socket.on("send-reaction", ({ emoji }) => {
+            if (!consumeToken()) return;
+            const room = Object.keys(connections).find(key =>
+                connections[key].some(user => user.socketId === socket.id)
+            );
+            if (!room) return;
+            const sender = connections[room].find(u => u.socketId === socket.id);
+            if (!sender) return;
+            const safeEmoji = sanitize(emoji);
+            connections[room].forEach(user =>
+                io.to(user.socketId).emit("reaction", {
+                    socketId: socket.id,
+                    userName: sender.userName,
+                    emoji: safeEmoji
+                })
+            );
+        });
+
+        socket.on("toggle-hand", () => {
+            const room = Object.keys(connections).find(key =>
+                connections[key].some(user => user.socketId === socket.id)
+            );
+            if (!room) return;
+            const sender = connections[room].find(u => u.socketId === socket.id);
+            if (!sender) return;
+            sender.handRaised = !sender.handRaised;
+            connections[room].forEach(user =>
+                io.to(user.socketId).emit("hand-toggled", {
+                    socketId: socket.id,
+                    handRaised: sender.handRaised
+                })
+            );
+        });
+
         // --- DISCONNECT ---
         socket.on("disconnect", () => {
             // Clean up from waiting room if present

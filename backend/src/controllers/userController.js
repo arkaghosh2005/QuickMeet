@@ -216,10 +216,6 @@ const updateProfile = async (req, res) => {
 const verifyPassword = async (req, res) => {
     const { password } = req.body;
 
-    if (!password) {
-        return res.status(httpStatus.BAD_REQUEST).json({ message: "Password is required." });
-    }
-
     try {
         const user = await User.findOne({ email: req.user.email });
         if (!user) {
@@ -229,6 +225,10 @@ const verifyPassword = async (req, res) => {
         // OAuth users without a password — auto-verify
         if (!user.password) {
             return res.status(httpStatus.OK).json({ message: "Password verified." });
+        }
+
+        if (!password) {
+            return res.status(httpStatus.BAD_REQUEST).json({ message: "Password is required." });
         }
 
         const isPasswordCorrect = await bcrypt.compare(password, user.password);

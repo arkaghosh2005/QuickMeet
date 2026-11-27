@@ -1,5 +1,5 @@
-import React from 'react';
-import { MicOff } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { MicOff, Hand } from 'lucide-react';
 
 const ParticipantTile = React.memo(({
     participant,
@@ -8,7 +8,18 @@ const ParticipantTile = React.memo(({
     getParticipantVideoElement,
     getInitials,
     isVideoOn,
+    floatingReaction,
 }) => {
+    // Animate floating reaction — show for 2 seconds then fade
+    const [visibleReaction, setVisibleReaction] = useState(null);
+
+    useEffect(() => {
+        if (!floatingReaction) return;
+        setVisibleReaction(floatingReaction);
+        const timer = setTimeout(() => setVisibleReaction(null), 2000);
+        return () => clearTimeout(timer);
+    }, [floatingReaction]);
+
     return (
         <div
             className={`relative bg-gray-800 rounded-xl overflow-hidden ${!tileStyle ? 'min-h-[120px] sm:min-h-[180px] md:min-h-0' : ''} ${spanClass}`}
@@ -34,6 +45,18 @@ const ParticipantTile = React.memo(({
                 )}
             </div>
 
+            {/* Floating Reaction Animation */}
+            {visibleReaction && (
+                <div
+                    key={visibleReaction.id}
+                    className="absolute inset-0 flex items-center justify-center pointer-events-none z-10"
+                >
+                    <span className="text-5xl sm:text-6xl animate-bounce-in opacity-90 drop-shadow-lg">
+                        {visibleReaction.emoji}
+                    </span>
+                </div>
+            )}
+
             <div className="absolute bottom-1 left-1 sm:bottom-2 sm:left-2 bg-black bg-opacity-50 text-white px-1.5 py-0.5 sm:px-2 sm:py-1 rounded text-xs sm:text-sm max-w-[calc(100%-0.5rem)] truncate">
                 {participant.name}
                 {participant.isMe && " (You)"}
@@ -43,6 +66,13 @@ const ParticipantTile = React.memo(({
                     </span>
                 )}
             </div>
+
+            {/* Hand Raised Indicator */}
+            {participant.handRaised && (
+                <div className="absolute top-1 left-1 sm:top-2 sm:left-2 bg-yellow-500 rounded-full p-1 sm:p-1.5 animate-pulse">
+                    <Hand className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+                </div>
+            )}
 
             {!participant.audio && (
                 <div className="absolute top-1 right-1 sm:top-2 sm:right-2 bg-red-600 rounded-full p-1 sm:p-1.5">
@@ -66,12 +96,13 @@ const ParticipantTile = React.memo(({
         && prev.participant.name === next.participant.name
         && prev.participant.isMe === next.participant.isMe
         && prev.participant.isHost === next.participant.isHost
+        && prev.participant.handRaised === next.participant.handRaised
         && prev.spanClass === next.spanClass
         && prev.isVideoOn === next.isVideoOn
+        && prev.floatingReaction === next.floatingReaction
         && sameStyle;
 });
 
 ParticipantTile.displayName = 'ParticipantTile';
 
 export default ParticipantTile;
-

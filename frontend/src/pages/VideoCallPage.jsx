@@ -1,4 +1,4 @@
-import { Video, VideoOff, Mic, Mic2, MicOff, Camera, PhoneOff, MessageSquare, Users, Monitor, MonitorOff, Copy, Volume2, VolumeX, UserPlus, Settings, Link2, WifiOff, Loader2, Shield, Lock, Unlock, UserX, Wifi } from "lucide-react";
+﻿import { Video, VideoOff, Mic, Mic2, MicOff, Camera, PhoneOff, MessageSquare, Users, Monitor, MonitorOff, Copy, Volume2, VolumeX, UserPlus, Settings, Link2, WifiOff, Loader2, Shield, Lock, Unlock, UserX, Wifi, Hand, SmilePlus } from "lucide-react";
 import Button from "../components/Button";
 import { useState, useEffect, useRef, useMemo } from "react";
 import { useParams, useLocation, useNavigate } from "react-router-dom";
@@ -124,6 +124,10 @@ const VideoCallPage = () => {
     // Responsive layout detection
     const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 640);
     const [showPasswordDialog, setShowPasswordDialog] = useState(false);
+
+    // Reactions & Hand Raise
+    const [floatingReactions, setFloatingReactions] = useState({});
+    const [isReactionPickerOpen, setIsReactionPickerOpen] = useState(false);
 
     useEffect(() => {
         // Block back navigation
@@ -739,6 +743,8 @@ const VideoCallPage = () => {
             socket.off('room-settings-update');
             socket.off('join-rejected');
             socket.off('room-expired');
+            socket.off('reaction');
+            socket.off('hand-toggled');
 
             // If join is rejected (user bypassed waiting room), go back
             socket.on('join-rejected', () => {
@@ -1162,6 +1168,18 @@ const VideoCallPage = () => {
         socketRef.current?.emit('toggle-room-lock');
         setToastMessage(roomSettings.isLocked ? 'Meeting unlocked' : 'Meeting locked');
         setTimeout(() => setToastMessage(''), 2000);
+    };
+
+    // --- Reaction & Hand Raise Handlers ---
+    const REACTION_EMOJIS = ['👍', '👏', '😂', '❤️', '🎉', '🤔', '😢', '🔥'];
+
+    const handleSendReaction = (emoji) => {
+        socketRef.current?.emit('send-reaction', { emoji });
+        setIsReactionPickerOpen(false);
+    };
+
+    const handleToggleHand = () => {
+        socketRef.current?.emit('toggle-hand');
     };
 
     const handleEndCall = () => {
@@ -1737,6 +1755,9 @@ const VideoCallPage = () => {
                                         )}
                                         {!participant.video && (
                                             <VideoOff className="w-4 h-4 text-gray-400" />
+                                        )}
+                                        {participant.handRaised && (
+                                            <Hand className="w-4 h-4 text-yellow-400 animate-pulse" title="Hand raised" />
                                         )}
                                         {/* Host controls — only show for other participants */}
                                         {initialState.isHost && !participant.isMe && (
