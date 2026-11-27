@@ -5,6 +5,7 @@ if (process.env.NODE_ENV !== "production") {
 
 import { Server } from "socket.io"
 import jwt from "jsonwebtoken"
+import bcrypt from "bcrypt"
 
 // Sanitize user input to prevent XSS
 const sanitize = (str) => {
@@ -345,7 +346,7 @@ export const connectToSocket = (server) => {
         });
 
         // --- MEETING PASSWORD / LOCK (#36) ---
-        socket.on("set-room-password", ({ password }) => {
+        socket.on("set-room-password", async ({ password }) => {
 
             const room = Object.keys(connections).find(key =>
                 connections[key].some(user => user.socketId === socket.id)
@@ -353,7 +354,7 @@ export const connectToSocket = (server) => {
             if (!room) return;
             const sender = connections[room].find(u => u.socketId === socket.id);
             if (!sender || sender.userRole !== 'host') return;
-            roomPasswords[room] = password || null;
+            roomPasswords[room] = password ? await bcrypt.hash(password, 10) : null;
             io.to(socket.id).emit("room-settings-update", {
                 hasPassword: !!roomPasswords[room],
                 isLocked: !!lockedRooms[room]
@@ -387,11 +388,11 @@ export const connectToSocket = (server) => {
             });
         });
 
-        socket.on("verify-room-password", ({ roomUrl, password }) => {
+        socket.on("verify-room-password", async ({ roomUrl, password }) => {
             if (!roomPasswords[roomUrl]) {
                 return io.to(socket.id).emit("password-result", { success: false });
             }
-            const match = roomPasswords[roomUrl] === password;
+            const match = await bcrypt.compare(password, roomPasswords[roomUrl]);
             io.to(socket.id).emit("password-result", { success: match });
         });
         // --- DISCONNECT ---

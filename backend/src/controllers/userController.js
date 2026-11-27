@@ -27,7 +27,7 @@ const login = async (req, res) => {
                 process.env.JWT_SECRET,
                 { expiresIn: '7d' }
             );
-            return res.status(httpStatus.OK).json({ token, user: { id: user._id, name: user.name, email: user.email } })
+            return res.status(httpStatus.OK).json({ token, user: { id: user._id, name: user.name, email: user.email, authProvider: user.authProvider || 'local' } })
         } else {
             return res.status(httpStatus.UNAUTHORIZED).json({ message: "Invalid Password. Please Try Again." })
         }
@@ -68,7 +68,7 @@ const signup = async (req, res) => {
         res.status(httpStatus.CREATED).json({
             message: "Account created successfully!",
             token,
-            user: { id: newUser._id, name: newUser.name, email: newUser.email }
+            user: { id: newUser._id, name: newUser.name, email: newUser.email, authProvider: 'local' }
         })
     } catch (e) {
         res.status(httpStatus.INTERNAL_SERVER_ERROR).json({ message: `Something went Wrong.` })
@@ -158,10 +158,20 @@ const updateProfile = async (req, res) => {
             return res.status(httpStatus.NOT_FOUND).json({ message: "User not found." });
         }
 
-        // Verify current password
-        const isPasswordCorrect = await bcrypt.compare(currentPassword, user.password);
-        if (!isPasswordCorrect) {
-            return res.status(httpStatus.UNAUTHORIZED).json({ message: "Current password is incorrect." });
+        // OAuth users (no password) can update name freely but cannot change email/password
+        if (!user.password) {
+            if (email !== user.email) {
+                return res.status(httpStatus.BAD_REQUEST).json({ message: "OAuth accounts cannot change their email here." });
+            }
+            if (newPassword) {
+                return res.status(httpStatus.BAD_REQUEST).json({ message: "OAuth accounts cannot set a password here." });
+            }
+        } else {
+            // Local users must verify current password
+            const isPasswordCorrect = await bcrypt.compare(currentPassword, user.password);
+            if (!isPasswordCorrect) {
+                return res.status(httpStatus.UNAUTHORIZED).json({ message: "Current password is incorrect." });
+            }
         }
 
         // Check if new email is already taken by another user
@@ -196,7 +206,7 @@ const updateProfile = async (req, res) => {
         res.status(httpStatus.OK).json({
             message: "Profile updated successfully.",
             token,
-            user: { id: user._id, name: user.name, email: user.email }
+            user: { id: user._id, name: user.name, email: user.email, authProvider: user.authProvider || 'local' }
         });
     } catch (e) {
         res.status(httpStatus.INTERNAL_SERVER_ERROR).json({ message: "Something went wrong. Please try again later." });
@@ -216,6 +226,11 @@ const verifyPassword = async (req, res) => {
             return res.status(httpStatus.NOT_FOUND).json({ message: "User not found." });
         }
 
+        // OAuth users without a password — auto-verify
+        if (!user.password) {
+            return res.status(httpStatus.OK).json({ message: "Password verified." });
+        }
+
         const isPasswordCorrect = await bcrypt.compare(password, user.password);
         if (!isPasswordCorrect) {
             return res.status(httpStatus.UNAUTHORIZED).json({ message: "Incorrect password." });
@@ -230,20 +245,21 @@ const verifyPassword = async (req, res) => {
 const deleteAccount = async (req, res) => {
     const { password } = req.body;
 
-    if (!password) {
-        return res.status(httpStatus.BAD_REQUEST).json({ message: "Password is required." });
-    }
-
     try {
         const user = await User.findOne({ email: req.user.email });
         if (!user) {
             return res.status(httpStatus.NOT_FOUND).json({ message: "User not found." });
         }
 
-        // Verify password one final time
-        const isPasswordCorrect = await bcrypt.compare(password, user.password);
-        if (!isPasswordCorrect) {
-            return res.status(httpStatus.UNAUTHORIZED).json({ message: "Incorrect password." });
+        // For local users, verify password; OAuth users (no password) skip this check
+        if (user.password) {
+            if (!password) {
+                return res.status(httpStatus.BAD_REQUEST).json({ message: "Password is required." });
+            }
+            const isPasswordCorrect = await bcrypt.compare(password, user.password);
+            if (!isPasswordCorrect) {
+                return res.status(httpStatus.UNAUTHORIZED).json({ message: "Incorrect password." });
+            }
         }
 
         // Delete all meeting history for this user

@@ -45,21 +45,21 @@ router.route("/profile").put(
     body("name").trim().notEmpty().withMessage("Name is required")
         .matches(/^[A-Za-z\s]+$/).withMessage("Name can only contain letters and spaces"),
     body("email").isEmail().normalizeEmail({ gmail_remove_dots: false }).withMessage("Please provide a valid email"),
-    body("currentPassword").notEmpty().withMessage("Current password is required"),
+    body("currentPassword").optional(),
     updateProfile
 );
 
 // Password verification (for delete account flow)
 router.route("/verify-password").post(
     authMiddleware,
-    body("password").notEmpty().withMessage("Password is required"),
+    body("password").optional(),
     verifyPassword
 );
 
 // Delete account
 router.route("/account").delete(
     authMiddleware,
-    body("password").notEmpty().withMessage("Password is required"),
+    body("password").optional(),
     deleteAccount
 );
 

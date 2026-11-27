@@ -21,7 +21,7 @@ const SEO = ({
 }) => {
   const fullTitle = title ? `${title} | QuickMeet` : "QuickMeet - Quick and Reliable Video Meetings";
   const url = `${BASE_URL}${path}`;
-  const imageUrl = `${BASE_URL}/og-image.png`;
+  const imageUrl = `${BASE_URL}/og-image.svg`;
 
   return (
     <Helmet>

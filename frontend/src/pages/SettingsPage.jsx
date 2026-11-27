@@ -13,6 +13,9 @@ const SettingsPage = () => {
     const { isDarkMode } = useTheme();
     const navigate = useNavigate();
 
+    // Detect OAuth users (Google/Microsoft) — they have no local password
+    const isOAuthUser = userData?.authProvider && userData.authProvider !== 'local';
+
     // Profile update state
     const [editName, setEditName] = useState(userData?.name || '');
     const [editEmail, setEditEmail] = useState(userData?.email || '');
@@ -70,7 +73,7 @@ const SettingsPage = () => {
             setUpdateError('Email is required');
             return;
         }
-        if (!currentPasswordForUpdate) {
+        if (!currentPasswordForUpdate && !isOAuthUser) {
             setUpdateError('Current password is required to make changes');
             return;
         }
@@ -94,7 +97,7 @@ const SettingsPage = () => {
             const payload = {
                 name: editName.trim(),
                 email: editEmail.trim(),
-                currentPassword: currentPasswordForUpdate,
+                currentPassword: isOAuthUser ? undefined : currentPasswordForUpdate,
             };
             if (newPassword) {
                 payload.newPassword = newPassword;
@@ -105,7 +108,7 @@ const SettingsPage = () => {
             });
 
             // Update local state and localStorage
-            const updatedUser = { ...userData, name: res.data.user.name, email: res.data.user.email };
+            const updatedUser = { ...userData, name: res.data.user.name, email: res.data.user.email, authProvider: res.data.user.authProvider || userData.authProvider };
             setUserData(updatedUser);
             localStorage.setItem('userData', JSON.stringify(updatedUser));
             if (res.data.token) {
@@ -124,6 +127,12 @@ const SettingsPage = () => {
 
     const handleVerifyDeletePassword = async () => {
         setDeleteError('');
+
+        // OAuth users skip password verification
+        if (isOAuthUser) {
+            setDeleteUnlocked(true);
+            return;
+        }
 
         if (!deletePassword) {
             setDeleteError('Enter your password to continue');
@@ -295,6 +304,8 @@ const SettingsPage = () => {
                                         <p className={`text-xs ${isDarkMode ? "text-gray-400" : "text-gray-500"}`}>Account Type</p>
                                         {isGuest ? (
                                             <span className="text-sm font-medium text-yellow-500">Guest Account</span>
+                                        ) : isOAuthUser ? (
+                                            <span className="text-sm font-medium text-blue-500">{userData.authProvider.charAt(0).toUpperCase() + userData.authProvider.slice(1)} Account</span>
                                         ) : (
                                             <span className="text-sm font-medium text-green-500">Registered</span>
                                         )}
@@ -340,10 +351,18 @@ const SettingsPage = () => {
                                                     onChange={(e) => setEditEmail(e.target.value)}
                                                     className={inputClasses}
                                                     placeholder="Enter your email"
+                                                    disabled={isOAuthUser}
+                                                    title={isOAuthUser ? "OAuth accounts cannot change their email" : ""}
                                                 />
+                                                {isOAuthUser && (
+                                                    <p className={`text-xs mt-1.5 ${isDarkMode ? "text-gray-500" : "text-gray-400"}`}>
+                                                        Email is managed by your {userData.authProvider.charAt(0).toUpperCase() + userData.authProvider.slice(1)} account
+                                                    </p>
+                                                )}
                                             </div>
 
-                                            {/* Current Password */}
+                                            {/* Current Password — hidden for OAuth users */}
+                                            {!isOAuthUser && (
                                             <div>
                                                 <label className={`block text-xs font-medium mb-1.5 ${isDarkMode ? "text-gray-400" : "text-gray-600"}`}>
                                                     Current Password
@@ -368,8 +387,10 @@ const SettingsPage = () => {
                                                     Confirm your current password to save any changes
                                                 </p>
                                             </div>
+                                            )}
 
-                                            {/* New Password (optional) */}
+                                            {/* New Password (optional) — hidden for OAuth users */}
+                                            {!isOAuthUser && (
                                             <div>
                                                 <label className={`block text-xs font-medium mb-1.5 ${isDarkMode ? "text-gray-400" : "text-gray-600"}`}>
                                                     New Password <span className={`font-normal ${isDarkMode ? "text-gray-600" : "text-gray-400"}`}>(optional)</span>
@@ -394,6 +415,7 @@ const SettingsPage = () => {
                                                     Minimum 8 characters
                                                 </p>
                                             </div>
+                                            )}
 
                                             {updateError && (
                                                 <div className={`flex items-start gap-2 text-sm p-3 rounded-xl ${isDarkMode ? "bg-red-900/20 text-red-400" : "bg-red-50 text-red-600"}`}>
@@ -438,6 +460,21 @@ const SettingsPage = () => {
                                     <div className={`${isDarkMode ? "bg-red-900/10 border border-red-900/30" : "bg-red-50 border border-red-200"} rounded-xl p-5`}>
                                         {!deleteUnlocked ? (
                                             <div className="space-y-3">
+                                                {isOAuthUser ? (
+                                                    <>
+                                                        <p className={`text-sm ${isDarkMode ? "text-gray-300" : "text-gray-600"}`}>
+                                                            Click below to proceed with account deletion.
+                                                        </p>
+                                                        <Button
+                                                            variant="danger"
+                                                            onClick={handleVerifyDeletePassword}
+                                                            className="w-full"
+                                                        >
+                                                            Proceed to Delete
+                                                        </Button>
+                                                    </>
+                                                ) : (
+                                                <>
                                                 <div>
                                                     <label className={`block text-xs font-medium mb-1.5 ${isDarkMode ? "text-gray-400" : "text-gray-600"}`}>
                                                         Enter your password to unlock deletion
@@ -478,6 +515,8 @@ const SettingsPage = () => {
                                                 >
                                                     {verifyingDelete ? 'Verifying...' : 'Verify Password'}
                                                 </Button>
+                                                </>
+                                                )}
                                             </div>
                                         ) : (
                                             <div className="space-y-3">

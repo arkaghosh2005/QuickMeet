@@ -57,7 +57,6 @@ const MeetingHistoryPage = () => {
                 setMeetings(response.data);
             } catch (e) {
                 setError('Failed to fetch meeting history');
-                console.error(e);
             } finally {
                 setLoading(false);
             }
@@ -102,7 +101,7 @@ const MeetingHistoryPage = () => {
             );
             setMeetings(prev => prev.filter(m => m._id !== meetingId));
         } catch (e) {
-            console.error('Failed to delete meeting:', e);
+            setError('Failed to delete meeting. Please try again.');
         } finally {
             setDeletingId(null);
         }

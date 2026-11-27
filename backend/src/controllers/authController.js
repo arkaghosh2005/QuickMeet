@@ -24,7 +24,7 @@ const generateToken = (user) => {
 // Helper: redirect to frontend callback with token + user data
 const redirectWithAuth = (res, user) => {
     const token = generateToken(user);
-    const userData = JSON.stringify({ id: user._id, name: user.name, email: user.email });
+    const userData = JSON.stringify({ id: user._id, name: user.name, email: user.email, authProvider: user.authProvider || 'local' });
     const params = new URLSearchParams({ token, user: userData });
     res.redirect(`${CLIENT_URL}/auth/callback?${params.toString()}`);
 };
