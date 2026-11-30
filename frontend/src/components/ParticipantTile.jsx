@@ -12,13 +12,18 @@ const ParticipantTile = React.memo(({
 }) => {
     // Animate floating reaction — show for 2 seconds then fade
     const [visibleReaction, setVisibleReaction] = useState(null);
+    const reactionId = floatingReaction?.id;
+    const reactionEmoji = floatingReaction?.emoji;
 
     useEffect(() => {
-        if (!floatingReaction) return;
-        setVisibleReaction(floatingReaction);
+        if (!reactionId) {
+            setVisibleReaction(null);
+            return;
+        }
+        setVisibleReaction({ id: reactionId, emoji: reactionEmoji });
         const timer = setTimeout(() => setVisibleReaction(null), 2000);
         return () => clearTimeout(timer);
-    }, [floatingReaction]);
+    }, [reactionId, reactionEmoji]);
 
     return (
         <div
@@ -51,7 +56,7 @@ const ParticipantTile = React.memo(({
                     key={visibleReaction.id}
                     className="absolute inset-0 flex items-center justify-center pointer-events-none z-10"
                 >
-                    <span className="text-5xl sm:text-6xl animate-bounce-in opacity-90 drop-shadow-lg">
+                    <span className="text-5xl sm:text-6xl animate-reaction-drop opacity-90 drop-shadow-lg">
                         {visibleReaction.emoji}
                     </span>
                 </div>
@@ -99,7 +104,8 @@ const ParticipantTile = React.memo(({
         && prev.participant.handRaised === next.participant.handRaised
         && prev.spanClass === next.spanClass
         && prev.isVideoOn === next.isVideoOn
-        && prev.floatingReaction === next.floatingReaction
+        && prev.floatingReaction?.id === next.floatingReaction?.id
+        && prev.floatingReaction?.emoji === next.floatingReaction?.emoji
         && sameStyle;
 });
 

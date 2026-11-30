@@ -110,6 +110,32 @@
     animation: bounce-in 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 
+/* Centered drop-in animation for flex-centered floating reactions (no -50% X shift) */
+@keyframes reaction-drop {
+    0% {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    60% {
+        transform: translateY(10px);
+        opacity: 0.9;
+    }
+
+    80% {
+        transform: translateY(-5px);
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 0.9;
+    }
+}
+
+.animate-reaction-drop {
+    animation: reaction-drop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
 /* Respect user preference for reduced motion */
 @media (prefers-reduced-motion: reduce) {
     *,
@@ -125,7 +151,8 @@
     .animate-scaleIn,
     .animate-pulse,
     .animate-spin,
-    .animate-bounce-in {
+    .animate-bounce-in,
+    .animate-reaction-drop {
         animation: none;
     }
 }

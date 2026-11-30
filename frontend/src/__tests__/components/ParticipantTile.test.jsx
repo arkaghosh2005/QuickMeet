@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, act } from '@testing-library/react';
 import ParticipantTile from '../../components/ParticipantTile';
 
 // Helper props
@@ -158,5 +158,75 @@ describe('ParticipantTile', () => {
         const videoWrapper = screen.getByTestId('video-el').parentElement;
         expect(videoWrapper.className).toContain('w-0');
         expect(videoWrapper.className).toContain('h-0');
+    });
+
+    it('renders centered floating reaction with animate-reaction-drop and removes it after timeout', () => {
+        vi.useFakeTimers();
+        try {
+            const { rerender } = render(
+                <ParticipantTile
+                    participant={baseParticipant}
+                    spanClass=""
+                    getParticipantVideoElement={() => <video data-testid="video-el" />}
+                    getInitials={getInitials}
+                    isVideoOn={true}
+                    floatingReaction={{ id: 'r-1', emoji: '👍' }}
+                />
+            );
+
+            const emojiEl = screen.getByText('👍');
+            expect(emojiEl).toBeInTheDocument();
+            expect(emojiEl.className).toContain('animate-reaction-drop');
+            expect(emojiEl.className).not.toContain('animate-bounce-in');
+
+            // Re-rendering with a new object reference for the same reaction id should not reset the timer
+            act(() => {
+                vi.advanceTimersByTime(1500);
+            });
+            rerender(
+                <ParticipantTile
+                    participant={baseParticipant}
+                    spanClass=""
+                    getParticipantVideoElement={() => <video data-testid="video-el" />}
+                    getInitials={getInitials}
+                    isVideoOn={true}
+                    floatingReaction={{ id: 'r-1', emoji: '👍' }}
+                />
+            );
+            expect(screen.getByText('👍')).toBeInTheDocument();
+
+            act(() => {
+                vi.advanceTimersByTime(500);
+            });
+            expect(screen.queryByText('👍')).toBeNull();
+        } finally {
+            vi.useRealTimers();
+        }
+    });
+
+    it('clears floating reaction immediately when floatingReaction prop becomes null', () => {
+        const { rerender } = render(
+            <ParticipantTile
+                participant={baseParticipant}
+                spanClass=""
+                getParticipantVideoElement={() => <video data-testid="video-el" />}
+                getInitials={getInitials}
+                isVideoOn={true}
+                floatingReaction={{ id: 'r-2', emoji: '🔥' }}
+            />
+        );
+        expect(screen.getByText('🔥')).toBeInTheDocument();
+
+        rerender(
+            <ParticipantTile
+                participant={baseParticipant}
+                spanClass=""
+                getParticipantVideoElement={() => <video data-testid="video-el" />}
+                getInitials={getInitials}
+                isVideoOn={true}
+                floatingReaction={null}
+            />
+        );
+        expect(screen.queryByText('🔥')).toBeNull();
     });
 });
