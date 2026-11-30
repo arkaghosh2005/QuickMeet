@@ -128,6 +128,7 @@ const VideoCallPage = () => {
     // Reactions & Hand Raise
     const [floatingReactions, setFloatingReactions] = useState({});
     const [isReactionPickerOpen, setIsReactionPickerOpen] = useState(false);
+    const [myHandRaised, setMyHandRaised] = useState(false);
 
     useEffect(() => {
         // Block back navigation
@@ -938,6 +939,28 @@ const VideoCallPage = () => {
             socket.on('room-settings-update', (settings) => {
                 setRoomSettings(settings);
             });
+
+            // --- Reactions & Hand Raise listeners ---
+            socket.on('reaction', ({ socketId, emoji }) => {
+                const key = socketId + '-' + Date.now();
+                setFloatingReactions(prev => ({ ...prev, [key]: { socketId, emoji } }));
+                setTimeout(() => {
+                    setFloatingReactions(prev => {
+                        const copy = { ...prev };
+                        delete copy[key];
+                        return copy;
+                    });
+                }, 3000);
+            });
+
+            socket.on('hand-toggled', ({ socketId, handRaised }) => {
+                if (socketId === socketRef.current?.id) {
+                    setMyHandRaised(handRaised);
+                }
+                setParticipants(prev => prev.map(p =>
+                    p.socketId === socketId ? { ...p, handRaised } : p
+                ));
+            });
         });
     };
 
@@ -1168,6 +1191,14 @@ const VideoCallPage = () => {
         socketRef.current?.emit('toggle-room-lock');
         setToastMessage(roomSettings.isLocked ? 'Meeting unlocked' : 'Meeting locked');
         setTimeout(() => setToastMessage(''), 2000);
+    };
+
+    // Helper: get the latest floating reaction for a participant
+    const getFloatingReaction = (socketId) => {
+        const entries = Object.entries(floatingReactions).filter(([, r]) => r.socketId === socketId);
+        if (entries.length === 0) return null;
+        const [key, reaction] = entries[entries.length - 1];
+        return { id: key, emoji: reaction.emoji };
     };
 
     // --- Reaction & Hand Raise Handlers ---
@@ -1464,6 +1495,7 @@ const VideoCallPage = () => {
                                             getParticipantVideoElement={getParticipantVideoElement}
                                             getInitials={getInitials}
                                             isVideoOn={true}
+                                            floatingReaction={getFloatingReaction(participant.socketId)}
                                         />
                                     ))}
 
@@ -1475,6 +1507,7 @@ const VideoCallPage = () => {
                                             getParticipantVideoElement={getParticipantVideoElement}
                                             getInitials={getInitials}
                                             isVideoOn={false}
+                                            floatingReaction={getFloatingReaction(participant.socketId)}
                                         />
                                     ))}
 
@@ -1577,6 +1610,7 @@ const VideoCallPage = () => {
                                                                 getParticipantVideoElement={getParticipantVideoElement}
                                                                 getInitials={getInitials}
                                                                 isVideoOn={tile.type === 'on'}
+                                                                floatingReaction={getFloatingReaction(tile.participant.socketId)}
                                                             />
                                                         );
                                                     })}
@@ -1651,6 +1685,40 @@ const VideoCallPage = () => {
                                 )}
                             </Button>
 
+
+                            {/* Reaction Picker */}
+                            <div className="relative">
+                                <Button
+                                    onClick={() => setIsReactionPickerOpen(!isReactionPickerOpen)}
+                                    variant={isReactionPickerOpen ? "danger" : "ghost"}
+                                    aria-label={isReactionPickerOpen ? "Close reactions" : "Open reactions"}
+                                    className="rounded-full !p-2 sm:!p-2.5 md:!p-3 hover:bg-gray-700 hidden sm:flex">
+                                    <SmilePlus className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+                                </Button>
+                                {isReactionPickerOpen && (
+                                    <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-gray-700 rounded-xl p-2 shadow-2xl flex gap-1 z-30">
+                                        {REACTION_EMOJIS.map((emoji) => (
+                                            <button
+                                                key={emoji}
+                                                onClick={() => handleSendReaction(emoji)}
+                                                className="text-xl sm:text-2xl hover:bg-gray-600 rounded-lg p-1.5 sm:p-2 transition-colors"
+                                                aria-label={"Send " + emoji + " reaction"}
+                                            >
+                                                {emoji}
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+
+                            {/* Hand Raise */}
+                            <Button
+                                onClick={handleToggleHand}
+                                variant={myHandRaised ? "secondary" : "ghost"}
+                                aria-label={myHandRaised ? "Lower hand" : "Raise hand"}
+                                className={"rounded-full !p-2 sm:!p-2.5 md:!p-3 hidden sm:flex " + (myHandRaised ? "" : "hover:bg-gray-700")}>
+                                <Hand className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+                            </Button>
                             <Button
                                 onClick={toggleMore}
                                 variant={isMoreOpen ? "danger" : "ghost"}
